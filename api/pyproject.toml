@@ -1,0 +1,56 @@
+[project]
+name = "nexus-chat-api"
+version = "0.1.0"
+description = "FastAPI backend for Nexus Chat: provider-agnostic LLM chat with streaming, tools, RAG and memory."
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+authors = [{ name = "Aaquib" }]
+dependencies = [
+    "anthropic>=2.14.0",
+    "fastapi>=0.165.0",
+    "httpx>=0.29.0",
+    "numpy>=2.5.5",
+    "openai>=3.60.0",
+    "pydantic-settings>=2.16.3",
+    "pypdf>=7.2.0",
+    "python-multipart>=0.0.34",
+    "sqlmodel>=0.0.50",
+    "tzdata>=2026.6",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.optional-dependencies]
+local-embeddings = [
+    "sentence-transformers>=6.3.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "ASYNC", "PT"]
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"app/guardrails.py" = ["E501"]  # long regex patterns read better unwrapped
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = ["error::DeprecationWarning:app.*"]
