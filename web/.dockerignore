@@ -1,0 +1,5 @@
+node_modules/
+.next/
+*.test.ts
+.env*
+npm-debug.log*
