@@ -81,6 +81,14 @@ flowchart LR
 
 **Request lifecycle (`POST /api/chat`):** validate limits and rate limit, then persist the user turn and its images. Next the memory step plans a context window, summarizing overflow with the cheap model. The agent loop then streams model turns, runs requested tools in parallel, and feeds the results back until the model answers. When it does, citations are emitted and usage and cost recorded; on the first exchange a structured title and tags are generated. Each step is streamed to the UI as an SSE event: `meta`, `memory`, `token`, `tool_call`, `tool_result`, `citations`, `usage`, `title`, `error`, `done`.
 
+For a deeper walkthrough, see **[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)**. It covers:
+
+- component and dependency diagrams
+- sequence diagrams for chat, ingestion and stop/cancel
+- the full SSE event protocol and the data model
+- the provider abstraction and how to add a provider
+- design decisions (ADRs), the production scaling path, and security notes
+
 ## Quickstart
 
 ### Docker Compose
@@ -177,6 +185,7 @@ nexus-chat/
 │   ├── src/components/          ChatApp, Sidebar, MessageView, Composer, DocumentsPanel
 │   ├── src/lib/                 typed API client, SSE parser, formatters (+ node:test tests)
 │   └── Dockerfile
+├── docs/ARCHITECTURE.md         architecture deep dive (diagrams, protocol, ADRs)
 ├── docker-compose.yml
 ├── .env.example
 └── .github/workflows/ci.yml
